@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Sorter</title>
+</head>
+<body>
+<h2>Sort Foods</h2>
+<input id="foods" type="text" placeholder="Enter foods separated by commas">
+<button onclick="sortFoods()">Sort</button>
+
+<h3>Sorted Result:</h3>
+<pre id="result"></pre>
+
+<script>
+    async function sortFoods() {
+      const input = document.getElementById("foods").value;
+      const foodsArray = input.split(",").map(f => f.trim());
+
+      const response = await fetch("/sortFoods", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(foodsArray)
+      });
+
+      const result = await response.json();
+      document.getElementById("result").textContent = JSON.stringify(result, null, 2);
+    }
+</script>
+</body>
+</html>
